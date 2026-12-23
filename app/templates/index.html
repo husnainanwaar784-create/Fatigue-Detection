@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Based Fatigue Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Fatigue<span class="highlight">Detect</span></h1>
+            <p>Real-time speech analysis powered by AI.</p>
+        </header>
+
+        <div class="main-card glass-panel">
+            <div id="status" class="status-indicator">Ready</div>
+            
+            <div class="controls">
+                <button id="recordButton" class="btn primary-btn">
+                    <span class="icon">🎙</span> Start Recording
+                </button>
+                <button id="stopButton" class="btn secondary-btn" disabled>
+                    <span class="icon">⏹</span> Stop
+                </button>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <h2>Analysis Result</h2>
+                <div id="prediction" class="prediction-text"></div>
+            </div>
+            
+            <div class="loader" id="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing speech patterns...</p>
+            </div>
+            
+            <div class="exit-container" style="margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.5rem;">
+                <button id="exitButton" class="btn danger-btn" style="width: 100%; justify-content: center; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <span class="icon">🚪</span> Shutdown System
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio element for the siren -->
+    <audio id="sirenAudio" src="{{ url_for('static', filename='audio/siren.wav') }}" preload="auto"></audio>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
